@@ -12,9 +12,9 @@
   const r2 = x => Math.round(x * 100) / 100;
 
   const KAR_MERKEZLERI = [
-    ['PC100_01', 'İstanbul Merkez'], ['PC100_02', 'Ankara Ofis'], ['PC100_03', 'İzmir Fabrika'],
-    ['PC100_04', 'Bursa Depo'], ['PC100_05', 'Kocaeli Tesis'], ['PC100_06', 'Antalya Şube'],
-    ['PC100_07', 'Adana Şube'], ['PC100_08', 'Konya Tesis']
+    ['PC100_01', 'Örnek İşletme 1'], ['PC100_02', 'Örnek İşletme 2'], ['PC100_03', 'Örnek İşletme 3'],
+    ['PC100_04', 'Örnek İşletme 4'], ['PC100_05', 'Örnek İşletme 5'], ['PC100_06', 'Örnek İşletme 6'],
+    ['PC100_07', 'Örnek İşletme 7'], ['PC100_08', 'Örnek İşletme 8']
   ];
   const PERIYOTLAR = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06'];
   const AY_ADI = { '01': 'Ocak', '02': 'Şubat', '03': 'Mart', '04': 'Nisan', '05': 'Mayıs', '06': 'Haziran' };
