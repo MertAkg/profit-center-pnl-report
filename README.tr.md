@@ -13,7 +13,9 @@ ERP'den (SAP) alınan muhasebe hareketlerini Excel ile yükleyip **kâr merkezi 
 
 > **Not:** Bu repo, kurumsal bir müşteri için geliştirilen bir çalışmanın **anonimleştirilmiş** sürümüdür. Şirket, kişi, kâr merkezi ve tutar bilgileri kaldırılmış; hesap eşleştirmeleri örnek değerlerle değiştirilmiştir. Demodaki tüm veriler sentetiktir.
 
-**🔗 Canlı demo:** https://mertakg.github.io/profit-center-pnl-report/demo/ (veritabanı gerektirmez, sentetik veriyle çalışır)
+**🔗 Canlı demo** (veritabanı gerektirmez, sentetik veriyle çalışır):
+- [Görüntüleme sayfası](https://mertakg.github.io/profit-center-pnl-report/demo/): raporu inceleyin, ana hesapları açın, bir hücreye tıklayıp hareket detayına inin.
+- [Veri yükleme sayfası](https://mertakg.github.io/profit-center-pnl-report/demo/veri-yukleme.html): [örnek Excel'i](https://mertakg.github.io/profit-center-pnl-report/demo/ornek-hareketler.xlsx) indirip **Excel İçe Aktar** ile yükleyin. Aynı periyodu tekrar yüklediğinizde versiyonun arttığını, *Final* işaretlediğinizde periyodun kilitlendiğini görebilirsiniz. Yüklenen veriler yalnızca tarayıcı sekmesinde tutulur.
 
 ![Özet rapor](docs/ozet-rapor.png)
 
@@ -40,6 +42,8 @@ ERP'den (SAP) alınan muhasebe hareketlerini Excel ile yükleyip **kâr merkezi 
 | **Görüntüleme** (`KarlilikRaporu_Goruntuleme.aspx`) | Kâr merkezi sorumluları ve yöneticileri | Salt okunur. Kullanıcı yalnızca sorumlu ya da yönetici olarak tanımlı olduğu kâr merkezlerini görür. |
 
 ![Detaylı rapor ve hareket detayı](docs/detayli-rapor.png)
+
+![Excel içe aktarma](docs/veri-yukleme.png)
 
 ## Nasıl Çalışır?
 
@@ -107,8 +111,9 @@ Ana hesap satırları açılınca altındaki hesap kodları görünür. Herhangi
 | `src/KarlilikRaporu_Goruntuleme.aspx` | Salt okunur, yetkiye göre filtreli rapor sayfası |
 | `src/web.config.example` | Bağlantı cümlesi ve istek boyutu ayarları örneği |
 | `sql/schema.sql` | Tablo tanımları |
-| `demo/index.html` | Veritabanı olmadan çalışan demo (görüntüleme sayfası + sentetik veri) |
-| `demo/mock-data.js` | Sunucu isteklerini sentetik veriyle yanıtlayan script |
+| `demo/index.html` | Görüntüleme sayfasının veritabanı olmadan çalışan demosu |
+| `demo/veri-yukleme.html` | Veri yükleme sayfasının demosu (içe aktarma tarayıcı belleğinde çalışır) |
+| `demo/mock-data.js` | Sunucu uçlarını (`load`, `isletmeler`, `import`) sentetik veriyle taklit eden script |
 | `demo/ornek-hareketler.xlsx` | İçe aktarma için beklenen Excel formatına örnek |
 
 ## Kurulum

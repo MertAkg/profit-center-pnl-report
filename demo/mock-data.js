@@ -75,13 +75,43 @@
   };
   const ISLETMELER = KAR_MERKEZLERI.map(k => ({ code: k[0], label: k[0] + ' ' + k[1] }));
 
+  /* ?action=import — sunucudaki içe aktarımın bellek içi karşılığı:
+     Final kilidi kontrolü -> periyodun eski satırlarını sil -> yenileri ekle -> versiyon +1.
+     Veriler yalnızca bu sekmede tutulur; sayfa yenilenince başlangıç verisine döner. */
+  function importEt(req) {
+    const per = String(req.periyot || '');
+    if (!per) throw new Error('Periyot boş olamaz.');
+    const eski = versiyonlar[per];
+    if (eski && eski.final) throw new Error('Bu periyot Final olarak kilitli; veri girişi yapılamaz.');
+    for (let i = rows.length - 1; i >= 0; i--) if (rows[i][8] === per) rows.splice(i, 1);
+    (req.rows || []).forEach(r => {
+      let pi = pcs.indexOf(r.BoyutNumarasi);
+      if (pi < 0) { pi = pcs.length; pcs.push(r.BoyutNumarasi); }
+      let ci = OLUSTURANLAR.indexOf(r.Olusturan || '');
+      if (ci < 0) { ci = OLUSTURANLAR.length; OLUSTURANLAR.push(r.Olusturan || ''); }
+      if (!accounts[r.AltKod]) accounts[r.AltKod] = [r.HesapMetin, r.AnaHesap];
+      rows.push([pi, r.AltKod, r.IslemTarihi, r.HareketMetni, ci, r.Fis, Number(r.Tutar) || 0, r.Ay, per]);
+    });
+    normalize[per] = {};
+    (req.normalize || []).forEach(n => { if (n.BoyutNumarasi) normalize[per][n.BoyutNumarasi] = Number(n.BirimSayisi) || 0; });
+    const adet = (req.rows || []).length;
+    const versiyon = eski ? eski.versiyon + 1 : 1;
+    versiyonlar[per] = { versiyon: versiyon, final: !!req.final,
+                         guncelleme: new Date().toISOString().slice(0, 16).replace('T', ' '), adet: adet };
+    return { ok: true, versiyon: versiyon, adet: adet, normAdet: Object.keys(normalize[per]).length };
+  }
+
   const realFetch = window.fetch.bind(window);
   window.fetch = function (url, opts) {
     const u = String(url);
-    const json = body => Promise.resolve(new Response(JSON.stringify(body),
-                   { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    const json = (body, status) => Promise.resolve(new Response(JSON.stringify(body),
+                   { status: status || 200, headers: { 'Content-Type': 'application/json' } }));
     if (u.indexOf('action=load') >= 0) return json(LOAD);
     if (u.indexOf('action=isletmeler') >= 0) return json(ISLETMELER);
+    if (u.indexOf('action=import') >= 0) {
+      try { return json(importEt(JSON.parse((opts && opts.body) || '{}'))); }
+      catch (e) { return json({ ok: false, error: e.message }, 500); }
+    }
     return realFetch(url, opts);
   };
 })();

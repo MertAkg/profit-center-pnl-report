@@ -13,7 +13,9 @@ A web application that loads accounting transactions exported from an ERP (SAP) 
 
 > **Note:** This repository is an **anonymized** version of work built for a corporate client. Company, people, profit center and amount data have been removed, and account mappings have been replaced with sample values. All data in the demo is synthetic. The user interface and code comments are in Turkish.
 
-**🔗 Live demo:** https://mertakg.github.io/profit-center-pnl-report/demo/ (no database required; runs on synthetic data)
+**🔗 Live demo** (no database required; runs on synthetic data):
+- [Viewer page](https://mertakg.github.io/profit-center-pnl-report/demo/): explore the report, expand main accounts, and click a cell to drill down to the transactions.
+- [Data upload page](https://mertakg.github.io/profit-center-pnl-report/demo/veri-yukleme.html): download the [sample Excel file](https://mertakg.github.io/profit-center-pnl-report/demo/ornek-hareketler.xlsx) and load it with **Excel İçe Aktar** (Import Excel). Re-uploading the same period increases the version, and ticking *Final* locks the period. Uploaded data is kept only in the browser tab.
 
 ![Summary report](docs/ozet-rapor.png)
 
@@ -40,6 +42,8 @@ Two pages:
 | **Viewer** (`KarlilikRaporu_Goruntuleme.aspx`) | Profit center owners and managers | Read-only. Each user only sees the profit centers where they're defined as owner or manager. |
 
 ![Detailed report with transaction drill-down](docs/detayli-rapor.png)
+
+![Excel import](docs/veri-yukleme.png)
 
 ## How It Works
 
@@ -107,8 +111,9 @@ In the first version, some amounts were saved to the database **100 times too la
 | `src/KarlilikRaporu_Goruntuleme.aspx` | Read-only report page, filtered by permission |
 | `src/web.config.example` | Sample connection string and request size settings |
 | `sql/schema.sql` | Table definitions |
-| `demo/index.html` | Demo that runs without a database (viewer page + synthetic data) |
-| `demo/mock-data.js` | Script that answers server requests with synthetic data |
+| `demo/index.html` | Demo of the viewer page that runs without a database |
+| `demo/veri-yukleme.html` | Demo of the data upload page (import runs in browser memory) |
+| `demo/mock-data.js` | Script that mimics the server endpoints (`load`, `isletmeler`, `import`) with synthetic data |
 | `demo/ornek-hareketler.xlsx` | Sample of the Excel format expected for import |
 
 ## Setup
