@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Örnek yapılandırma: bu bölümleri uygulamanızın web.config dosyasına ekleyin.
+     Gerçek bağlantı bilgilerini repoya koymayın. -->
+<configuration>
+  <connectionStrings>
+    <!-- Sayfalar bağlantıyı "KarlilikDb" adıyla okur (CONN_NAME sabiti) -->
+    <add name="KarlilikDb"
+         connectionString="Data Source=SUNUCU_ADI;Initial Catalog=VERITABANI_ADI;Integrated Security=True;MultipleActiveResultSets=True;Connect Timeout=30"
+         providerName="System.Data.SqlClient" />
+  </connectionStrings>
+
+  <!-- Veri yükleme sayfası büyük Excel dosyalarını JSON olarak POST eder (~25K satır = birkaç MB) -->
+  <system.web>
+    <httpRuntime maxRequestLength="51200" />
+  </system.web>
+  <system.webServer>
+    <security>
+      <requestFiltering>
+        <requestLimits maxAllowedContentLength="52428800" />
+      </requestFiltering>
+    </security>
+  </system.webServer>
+</configuration>

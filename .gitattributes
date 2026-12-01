@@ -1,0 +1,4 @@
+*.aspx text eol=crlf
+*.sql text
+*.xlsx binary
+*.png binary
