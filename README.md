@@ -21,10 +21,6 @@ A web application that loads accounting transactions exported from an ERP (SAP) 
 
 ## The Problem
 
-<!-- TODO (Mert): Describe the previous state and the gain with your own numbers. E.g.:
-     "The finance team merged reports for N profit centers by hand in Excel every month (~X hours).
-      Uploading now takes a few minutes, and M managers view the report themselves." -->
-
 In companies with many profit centers (branches, sites, facilities), the monthly profitability report is usually prepared like this: a transaction dump is pulled from the ERP, pivoted in Excel, grouped into main accounts by hand, and sent to each manager as a separate file. The result:
 
 - The same manual work is repeated every month, and the process is prone to grouping errors.
@@ -137,6 +133,4 @@ In the first version, some amounts were saved to the database **100 times too la
 
 ## Developer
 
-<!-- TODO (Mert): Clarify your role. E.g. "Analysis, development, testing and go-live" -->
-
-**Mert Akgündüz** · [LinkedIn](https://www.linkedin.com/in/mert-akg%C3%BCnd%C3%BCz-350b02149/) · [GitHub](https://github.com/MertAkg)
+Analysis and development: **Mert Akgündüz** · [LinkedIn](https://www.linkedin.com/in/mert-akg%C3%BCnd%C3%BCz-350b02149/) · [GitHub](https://github.com/MertAkg)

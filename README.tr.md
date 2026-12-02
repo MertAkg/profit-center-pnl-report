@@ -21,10 +21,6 @@ ERP'den (SAP) alınan muhasebe hareketlerini Excel ile yükleyip **kâr merkezi 
 
 ## Problem
 
-<!-- TODO (Mert): Önceki durumu ve kazanımı kendi rakamlarınla yaz. Örn:
-     "Finans ekibi her ay N kâr merkezinin raporunu Excel'de elle birleştiriyordu (~X saat).
-      Artık yükleme birkaç dakika sürüyor ve M yönetici raporu kendisi görüntülüyor." -->
-
 Çok sayıda kâr merkezi (şube, tesis, işletme) olan şirketlerde aylık kârlılık raporu genellikle şöyle hazırlanır: ERP'den hareket dökümü alınır, Excel'de pivotlanır, ana hesaplara elle gruplanır ve her yöneticiye ayrı dosya olarak gönderilir. Bu süreçte:
 
 - Her ay aynı manuel işler tekrarlanıyor, gruplama hatalarına açık bir süreç işliyor.
@@ -137,6 +133,4 @@ Ana hesap satırları açılınca altındaki hesap kodları görünür. Herhangi
 
 ## Geliştirici
 
-<!-- TODO (Mert): Rolünü netleştir. Örn: "Analiz, geliştirme, test ve canlıya alma" -->
-
-**Mert Akgündüz** · [LinkedIn](https://www.linkedin.com/in/mert-akg%C3%BCnd%C3%BCz-350b02149/) · [GitHub](https://github.com/MertAkg)
+Analiz ve geliştirme: **Mert Akgündüz** · [LinkedIn](https://www.linkedin.com/in/mert-akg%C3%BCnd%C3%BCz-350b02149/) · [GitHub](https://github.com/MertAkg)
