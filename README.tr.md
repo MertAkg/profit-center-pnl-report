@@ -11,7 +11,7 @@ ERP'den (SAP) alınan muhasebe hareketlerini Excel ile yükleyip **kâr merkezi 
 ![AG Grid](https://img.shields.io/badge/AG%20Grid-Community-0f5bb5)
 ![SheetJS](https://img.shields.io/badge/SheetJS-Excel-217346)
 
-> **Not:** Bu repo, kurumsal bir müşteri için geliştirilen bir çalışmanın **anonimleştirilmiş** sürümüdür. Şirket, kişi, kâr merkezi ve tutar bilgileri kaldırılmış; hesap eşleştirmeleri örnek değerlerle değiştirilmiştir. Demodaki tüm veriler sentetiktir.
+> **Not:** Bu repodaki ve demodaki tüm veriler (şirket ve kişi adları, kâr merkezi kodları, tutarlar ve hesap eşleştirmeleri) sentetiktir.
 
 **🔗 Canlı demo** (veritabanı gerektirmez, sentetik veriyle çalışır):
 - [Görüntüleme sayfası](https://mertakg.github.io/profit-center-pnl-report/demo/): raporu inceleyin, ana hesapları açın, bir hücreye tıklayıp hareket detayına inin.

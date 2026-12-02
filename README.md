@@ -11,7 +11,7 @@ A web application that loads accounting transactions exported from an ERP (SAP) 
 ![AG Grid](https://img.shields.io/badge/AG%20Grid-Community-0f5bb5)
 ![SheetJS](https://img.shields.io/badge/SheetJS-Excel-217346)
 
-> **Note:** This repository is an **anonymized** version of work built for a corporate client. Company, people, profit center and amount data have been removed, and account mappings have been replaced with sample values. All data in the demo is synthetic. The user interface and code comments are in Turkish.
+> **Note:** All data in this repository and the demo (company and people names, profit center codes, amounts and account mappings) is synthetic. The user interface and code comments are in Turkish.
 
 **🔗 Live demo** (no database required; runs on synthetic data):
 - [Viewer page](https://mertakg.github.io/profit-center-pnl-report/demo/): explore the report, expand main accounts, and click a cell to drill down to the transactions.
